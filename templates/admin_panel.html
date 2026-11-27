@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Панель администратора сайта "ТвойПринт"</title>
+</head>
+<body class="backgroundcolor_blue flex ">
+    <div class="padding_30_all flex flex_column flex_1 gap_40px">
+         <img class="admin_logo alignself_center" src="../icons/logo_big.svg">
+         <div class="flex flex_column gap_20px" style="overflow: auto; scrollbar-width: none;-ms-overflow-style: none; ">
+            <p class="p color_beige opacity_70 padding_10">Функции</p>
+                 <div class="backgroundcolor_blue admin_menu_opacity_block padding_10_all">
+                     <a href="admin_panel.php"><h2 class="h2 admin_color_active admin_menu padding_20_lr padding_10_all">Меню</h2></a>
+                     <a href="admin_service.php"><h2 class="h2  color_beige admin_menu padding_20_lr padding_10_all">Услуги</h2></a>
+                     <!--<a href="admin_panel.php?service=portfolio"><h2 class="h2  color_beige admin_menu padding_20_lr padding_10_all">Портфолио</h2></a>-->
+                 </div>
+                 <p class="p color_beige opacity_70 padding_10">Страницы</p>
+                 <div class="backgroundcolor_blue admin_menu_opacity_block padding_10_all">
+                     <a href="admin_page_text.php?page=main"><h2 class="h2 color_beige admin_menu padding_10_all">Главная</h2></a>
+                     <a href="admin_page_text.php?page=services"><h2 class="h2 color_beige admin_menu padding_10_all">Услуги</h2></a>
+                     <a href="admin_page_text.php?page=delivery"><h2 class="h2 color_beige admin_menu padding_10_all">Доставка</h2></a>
+                     <a href="admin_page_text.php?page=portfolio"><h2 class="h2 color_beige admin_menu padding_10_all">Портфолио</h2></a>
+                     <a href="admin_page_text.php?page=contacts"><h2 class="h2 color_beige admin_menu padding_10_all">Контакты</h2></a>
+                     <a href="admin_page_text.php?page=about"><h2 class="h2 color_beige admin_menu padding_10_all">О нас</h2></a>
+                 </div>
+             </div>
+         </div>
+         <!--<a href="admin_password_panel.html" class="alignself_center" style="position: fixed; bottom: 30px; left: 120px; z-index: 1000;"><img src="../icons/admin_exit.svg"></a>-->
+        <!--<div class="flex align_items_end flex_jc_center"><a href="#" class="p admin_button" style="display: inline-flex;align-items: center;
+            gap: 10px; border-radius:20px; padding:10px 30px 10px 30px; color:#EDE4CE;border-color:#EDE4CE;">Добавить значение</a></div>-->
+
+    </div>
+    <div class="backgroundcolor_beige padding_30_all flex flex_column flex_4 " style="border:20px solid #0A1833;  width:1124px; ">
+<div>
+            <table class="padding_40" style="width:100%; height:min-content">
+            <thead class="backgroundcolor_gold_opacity_0_5 p color_blue text textalign_left"><tr>
+                <th class="table_padding">№</th>
+                <th class="table_padding">Пункт меню</th>
+                <th class="table_padding">Ссылка</th>
+                <th class="table_padding">Выпадающее меню</th>
+                <th class="table_padding">Позиция</th>
+                <th class="table_padding">Видимость</th>
+                <th class="table_padding">Видимость в footer</th>
+                <th class="table_padding">Изменение</th>
+            </tr></thead>
+            <tbody class="p color_blue">
+            <!--<tr ><td class="table_padding">1</td><td class="table_padding">Услуги</td><td class="table_padding">/services/</td><td class="table_padding">1</td><td class="table_padding">1</td><td class="table_padding">1</td><td class="table_padding">1</td>
+                <td><div class="flex gap_20px align_items_center" style="justify-content: center;">
+                    <a href="#" class="cursor_pointer"><img style="height:20px; width: auto; display: block;" src="../icons/admin_alter.svg"></a><a href="#" class="cursor_pointer"><img style="height:21px; width: auto; display: block;" src="../icons/admin_delete.svg"></a></div></td></tr>
+            <tr ><td class="table_padding">1</td><td class="table_padding">Услуги</td><td class="table_padding">/services/</td><td class="table_padding">1</td><td class="table_padding">1</td><td class="table_padding">1</td><td class="table_padding">1</td>
+                <td><div class="flex gap_20px align_items_center" style="justify-content: center;">
+                    <a href="#" class="cursor_pointer"><img style="height:20px; width: auto; display: block;" src="../icons/admin_alter.svg"></a><a href="#" class="cursor_pointer"><img style="height:21px; width: auto; display: block;" src="../icons/admin_delete.svg"></a></div></td></tr>
+            <tr ><td class="table_padding">1</td><td class="table_padding">Услуги</td><td class="table_padding">/services/</td><td class="table_padding">1</td><td class="table_padding">1</td><td class="table_padding">1</td><td class="table_padding">1</td>
+                <td><div class="flex gap_20px align_items_center" style="justify-content: center;">
+                    <a href="#" class="cursor_pointer"><img style="height:20px; width: auto; display: block;" src="../icons/admin_alter.svg"></a><a href="#" class="cursor_pointer"><img style="height:21px; width: auto; display: block;" src="../icons/admin_delete.svg"></a></div></td></tr>
+            <tr ><td class="table_padding">1</td><td class="table_padding">Услуги</td><td class="table_padding">/services/</td><td class="table_padding">1</td><td class="table_padding">1</td><td class="table_padding">1</td><td class="table_padding">1</td>
+                <td><div class="flex gap_20px align_items_center" style="justify-content: center;">
+                    <a href="#" class="cursor_pointer"><img style="height:20px; width: auto; display: block;" src="../icons/admin_alter.svg"></a><a href="#" class="cursor_pointer"><img style="height:21px; width: auto; display: block;" src="../icons/admin_delete.svg"></a></div></td></tr>
+            <tr ><td class="table_padding">1</td><td class="table_padding">Услуги</td><td class="table_padding">/services/</td><td class="table_padding">1</td><td class="table_padding">1</td><td class="table_padding">1</td><td class="table_padding">1</td>
+                <td><div class="flex gap_20px align_items_center" style="justify-content: center;">
+                    <a href="#" class="cursor_pointer"><img style="height:20px; width: auto; display: block;" src="../icons/admin_alter.svg"></a><a href="#" class="cursor_pointer"><img style="height:21px; width: auto; display: block;" src="../icons/admin_delete.svg"></a></div></td></tr>-->
+            {MENU}
+            </tbody>
+        </table>
+
+
+        <div class="flex align_items_center padding_30_all"><a href="../admin_new_value.php?type=menu" class="button admin_form_button color_beige p " style="display: inline-flex;align-items: center;
+            gap: 10px; border-radius:20px; padding:10px 30px 10px 30px">Добавить значение <!--<img class="portfolio_button_img" style="transform:rotate(-90deg)" src="../icons/button_arrow_blue.svg">--></a></div>
+</div>
+    </div>
+</body>
+</html>

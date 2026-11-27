@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Панель администратора сайта "ТвойПринт"</title>
+</head>
+<style>
+    select, input[type="file"] {
+        flex: 1;
+        padding: 12px 16px;
+        background: transparent;
+        border: 1px solid #A27B32;
+        outline: none;
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+    }
+    input[type="file"] {
+        padding: 10px 16px;
+        cursor: pointer;
+    }
+    .image-preview {
+        max-width: 150px;
+        max-height: 100px;
+        object-fit: cover;
+        border: 1px solid #A27B32;
+        margin-top: 10px;
+    }
+    .image-preview-container {
+        text-align: center;
+        margin-top: -20px;
+    }
+</style>
+<body class="backgroundcolor_blue flex">
+<div class="padding_30_all flex flex_column flex_1 gap_40px">
+    <img class="admin_logo alignself_center" src="../icons/logo_big.svg">
+    <div class="flex flex_column gap_20px" style="overflow: auto; scrollbar-width: none;-ms-overflow-style: none; ">
+        <p class="p color_beige opacity_70 padding_10">Функции</p>
+        <div class="backgroundcolor_blue admin_menu_opacity_block padding_10_all">
+            <a href="admin_panel.php"><h2 class="h2 color_beige admin_menu padding_20_lr padding_10_all">Меню</h2></a>
+            <a href="admin_service.php"><h2 class="h2 admin_color_active admin_menu padding_20_lr padding_10_all">Услуги</h2></a>
+            <!--<a href="admin_panel.php?service=portfolio"><h2 class="h2  color_beige admin_menu padding_20_lr padding_10_all">Портфолио</h2></a>-->
+        </div>
+        <p class="p color_beige opacity_70 padding_10">Страницы</p>
+        <div class="backgroundcolor_blue admin_menu_opacity_block padding_10_all">
+            <a href="admin_page_text.php?page=main"><h2 class="h2 color_beige admin_menu padding_10_all">Главная</h2></a>
+            <a href="admin_page_text.php?page=services"><h2 class="h2 color_beige admin_menu padding_10_all">Услуги</h2></a>
+            <a href="admin_page_text.php?page=delivery"><h2 class="h2 color_beige admin_menu padding_10_all">Доставка</h2></a>
+            <a href="admin_page_text.php?page=portfolio"><h2 class="h2 color_beige admin_menu padding_10_all">Портфолио</h2></a>
+            <a href="admin_page_text.php?page=contacts"><h2 class="h2 color_beige admin_menu padding_10_all">Контакты</h2></a>
+            <a href="admin_page_text.php?page=about"><h2 class="h2 color_beige admin_menu padding_10_all">О нас</h2></a>
+        </div>
+    </div>
+</div>
+</div>
+<div class="backgroundcolor_beige padding_30_all flex flex_column flex_4 align_items_center padding_60" style="border:20px solid #0A1833; width:1124px; justify-content: center; overflow: auto;">
+    <div class="flex flex_column gap_40px" style="width: 600px;">
+        <h2 class="h2 color_blue textalign_center">Добавление услуги</h2>
+
+        <form style="width: 100%;" method="POST" action="../form.php" enctype="multipart/form-data" >
+            {HIDDEN_FIELDS}
+            <div><div class="flex flex_column gap_20px">
+
+                <!-- Название услуги -->
+                <div class="flex flex_jc_space_between align_items_center">
+                    <div class="font_inter_regular_16 color_blue" style="width: 140px;">Название<br>услуги</div>
+                    <input name="service_name" class="font_inter_regular_16" type="text" placeholder="Для переноса на новую строку пишите <br>" value="{SERVICE_NAME}" style="flex:1; padding: 12px 16px; background: transparent; border: 1px solid #A27B32; outline: none;" required>
+                </div>
+
+                <!-- Картинка (файл) -->
+                <div class="flex flex_jc_space_between align_items_center">
+                    <div class="font_inter_regular_16 color_blue" style="width: 140px;">Картинка</div>
+                    <div class="image-preview-container">
+                        <img src="{CURRENT_IMAGE}" id="current_image" class="image-preview" style="display: none; margin-right:auto;">
+                    </div>
+                    <label class="button admin_form_button bordercolor_blue color_beige" style="cursor: pointer; margin-right:auto;">
+                        Выбрать файл
+                        <input type="file" name="service_image" accept="image/png, image/jpeg, image/jpg, image/gif, image/webp" style="display: none;">
+                    </label>
+                </div>
+
+                <!-- Краткое описание -->
+                <div class="flex flex_jc_space_between align_items_center">
+                    <div class="font_inter_regular_16 color_blue" style="width: 140px;">Краткое описание</div>
+                    <input name="service_notice" class="font_inter_regular_16" type="text" placeholder="Рекламные баннеры, интерьерная печать" value="{SERVICE_NOTICE}" style="flex:1; padding: 12px 16px; background: transparent; border: 1px solid #A27B32; outline: none;">
+                </div>
+
+                <!-- Ссылка -->
+                <div class="flex flex_jc_space_between align_items_center">
+                    <div class="font_inter_regular_16 color_blue" style="width: 140px;">Ссылка</div>
+                    <input name="service_link" class="font_inter_regular_16" type="text" placeholder="/large_format/" value="{SERVICE_LINK}" style="flex:1; padding: 12px 16px; background: transparent; border: 1px solid #A27B32; outline: none;" required>
+                </div>
+
+                <!-- Позиция -->
+                <div class="flex flex_jc_space_between align_items_center">
+                    <div class="font_inter_regular_16 color_blue" style="width: 140px;">Позиция</div>
+                    <input name="position" class="font_inter_regular_16" type="text" placeholder="1" value="{POSITION}" style="flex:1; padding: 12px 16px; background: transparent; border: 1px solid #A27B32; outline: none;" required>
+                </div>
+
+                <!-- Видимость -->
+                <div class="flex flex_jc_space_between align_items_center">
+                    <div class="font_inter_regular_16 color_blue" style="width: 140px;">Видимость</div>
+                    <div style="position: relative; flex: 1;">
+                        <select name="visible" style="width: 100%; padding: 12px 16px; background: transparent; border: 1px solid #A27B32; outline: none; appearance: none; cursor: pointer;">
+                            <option value="1" {VISIBLE_1}>Да</option>
+                            <option value="0" {VISIBLE_0}>Нет</option>
+                        </select>
+                        <svg style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; width: 16px; height: 16px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0A1833" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Видимость в footer -->
+                <div class="flex flex_jc_space_between align_items_center">
+                    <div class="font_inter_regular_16 color_blue" style="width: 140px;">Видимость в footer</div>
+                    <div style="position: relative; flex: 1;">
+                        <select name="footer_visible" style="width: 100%; padding: 12px 16px; background: transparent; border: 1px solid #A27B32; outline: none; appearance: none; cursor: pointer;">
+                            <option value="1" {FOOTER_1}>Да</option>
+                            <option value="0" {FOOTER_0}>Нет</option>
+                        </select>
+                        <svg style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; width: 16px; height: 16px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0A1833" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+                <div class="flex gap_20px padding_top_40px" style="justify-content: center;">
+                    <button class="button admin_form_button bordercolor_blue color_beige" type="submit">Сохранить</button>
+                    <a href="../admin_service.php" class="button" style="border: 1px solid #0A1833; padding: 12px 30px; border-radius: 30px; font-size: 16px; text-decoration: none; color:#0A1833;">Отмена</a>
+                </div></div>
+        </form>
+    </div>
+</div>
+
+<!--<script>
+    // Предпросмотр картинки
+    const fileInput = document.querySelector('input[name="service_image"]');
+    const preview = document.getElementById('preview');
+
+    fileInput.addEventListener('change', function() {
+        if (this.files && this.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+                preview.style.width = '150px';
+                preview.style.height = '100px';
+                preview.style.objectFit = 'cover';
+                preview.style.marginTop = '10px';
+                preview.style.marginRight = '20px';
+            };
+            reader.readAsDataURL(this.files[0]);
+        } else {
+            preview.style.display = 'none';
+        }
+    });
+
+</script>-->
+<script>
+    // === ПРЕДПРОСМОТР НОВОЙ КАРТИНКИ ===
+    const fileInput = document.querySelector('input[name="service_image"]');
+    const preview = document.getElementById('current_image');
+
+    fileInput.addEventListener('change', function() {
+        if (this.files && this.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+                preview.style.width = '150px';
+                preview.style.height = '100px';
+                preview.style.objectFit = 'cover';
+                preview.style.marginTop = '10px';
+                preview.style.marginRight = '20px';
+            };
+            reader.readAsDataURL(this.files[0]);
+
+            // Если выбрана новая картинка, скрываем старую
+            const currentImage = document.getElementById('current_image');
+            if (currentImage) {
+                currentImage.style.display = 'none';
+            }
+        } else {
+            preview.style.display = 'none';
+            // Если файл не выбран, показываем старую картинку (если есть)
+            /*const currentImage = document.getElementById('current_image');
+            if (currentImage && currentImage.src && !currentImage.src.endsWith('/images/')) {
+                currentImage.style.display = 'block';
+            }*/
+        }
+    });
+
+    // === ПОКАЗ ТЕКУЩЕЙ КАРТИНКИ ПРИ ЗАГРУЗКЕ СТРАНИЦЫ ===
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentImage = document.getElementById('current_image');
+        if (currentImage && currentImage.src) {
+            // Проверяем, что src не пустой и не заканчивается на '/images/'
+            if (currentImage.src && !currentImage.src.endsWith('/images/') && currentImage.src.indexOf('images/') !== -1) {
+                currentImage.style.display = 'block';
+                currentImage.style.width = '150px';
+                currentImage.style.height = '100px';
+                currentImage.style.objectFit = 'cover';
+                currentImage.style.marginTop = '10px';
+                currentImage.style.marginRight = '20px';
+            } else {
+                currentImage.style.display = 'none';
+            }
+        }
+    });
+</script>
+</body>
+</html>
