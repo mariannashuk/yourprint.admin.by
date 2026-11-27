@@ -2,17 +2,17 @@
 Административная панель для управления контентом сайта типографии «ТвойПринт» (`yourprint.by`), реализованная на PHP и MySQL с использованием HTML-шаблонов и плейсхолдеров.
 
 ## Основные страницы:
-<img width="200"  alt="image" src="https://github.com/user-attachments/assets/6d574e84-a083-47e8-ba55-82b2ee1e2d27" />
-<img width="200" alt="image" src="https://github.com/user-attachments/assets/f6fd9df2-86dd-44ca-a10d-4fc39b9c9f23" />
-<img width="200"alt="image" src="https://github.com/user-attachments/assets/87dcb3ef-016a-4eaf-8bc4-f476fa4bea2c" />
-<img width="200" alt="image" src="https://github.com/user-attachments/assets/181a1aef-5787-459c-921c-b9deb9f773b7" />
-<img width="200" alt="image" src="https://github.com/user-attachments/assets/f8bff0da-4b6d-45a1-a8b6-9535c60e57f6" />
-<img width="200"  alt="image" src="https://github.com/user-attachments/assets/48e98eac-3f73-4913-b48b-4cde2167cc0b" />
+<img width="250"  alt="image" src="https://github.com/user-attachments/assets/6d574e84-a083-47e8-ba55-82b2ee1e2d27" />
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/f6fd9df2-86dd-44ca-a10d-4fc39b9c9f23" />
+<img width="250"alt="image" src="https://github.com/user-attachments/assets/87dcb3ef-016a-4eaf-8bc4-f476fa4bea2c" />
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/181a1aef-5787-459c-921c-b9deb9f773b7" />
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/f8bff0da-4b6d-45a1-a8b6-9535c60e57f6" />
+<img width="250"  alt="image" src="https://github.com/user-attachments/assets/48e98eac-3f73-4913-b48b-4cde2167cc0b" />
 
 ## Стек технологий
 
 * **Backend:** PHP (процедурный подход, `mysqli`, подготовленные выражения `mysqli_prepare`, сессии `$_SESSION`)
-* **База данных:** MySQL / MariaDB (`yourprintby`, кодировка `utf8`)
+* **База данных:** MySQL (`yourprintby`, кодировка `utf8`)
 * **Frontend:** HTML5, CSS3, шаблонизация на основе строковой подстановки маркеров
 
 ## Функциональные возможности
@@ -37,22 +37,22 @@ yourprint.admin.by/
 ├── index.php               # Страница входа в панель администратора
 ├── admin_panel.php         # Список и управление пунктами меню
 ├── admin_service.php       # Список и управление услугами
-├── admin_new_value.php     # Форма добавления пункта меню или услуги (?type=menu|services)
+├── admin_new_value.php     # Форма добавления пункта меню или услуги
 ├── admin_edit_value.php    # Форма редактирования пункта меню или услуги
 ├── admin_page_text.php     # Редактор HTML-контента страниц сайта
 ├── form.php                # Обработчик POST-форм, загрузки файлов и GET-удаления записей
 ├── connect.php             # Подключение к базе данных MySQL и настройка кодировки UTF-8
 ├── config.php              # Константы путей (PATH_TEMPLATE, PATH_INCLUDE) и домена (SITE)
 ├── config_copy.php         # Шаблон файла конфигурации
-├── yourprintby.sql         # SQL-дамп структуры и начальных данных БД
+├── yourprintby.sql         # Структура БД
 ├── admin/                  # Дополнительные файлы/страницы раздела администратора
 ├── templates/              # HTML-шаблоны интерфейса админ-панели
-├── includes/               # Вспомогательные функции (function.php)
+├── includes/               # Вспомогательные функции
 ├── css/                    # Таблицы стилей
 ├── fonts/                  # Шрифты проекта
 ├── images/                 # Загружаемые изображения услуг
 └── icons/                  # Иконки интерфейса
-```[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+```
 
 ## Структура базы данных (`yourprintby`)
 
@@ -61,7 +61,7 @@ yourprint.admin.by/
 * `services` и `subservices` — основные разделы и подразделы полиграфических услуг
 * `pages` — SEO-метаданные, хлебные крошки и HTML-содержимое страниц
 * `categories` и `portfolio_photos` — категории и галерея работ портфолио
-* `prices` — позиции прайс-листа по услугам[cite: 10]
+* `prices` — позиции прайс-листа по услугам
 
 
 
